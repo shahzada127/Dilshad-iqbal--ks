@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dilshad Iqbal Kiryana Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f0e8;color:#1a1a1a;font-size:14px}
+button{cursor:pointer;font-family:inherit}
+input,select{font-family:inherit}
+
+/* ===== LANDING ===== */
+#landing{min-height:100vh;background:linear-gradient(150deg,#0a3d1f,#1a6b3a,#0f4726);display:flex;flex-direction:column}
+.gold-bar{background:linear-gradient(90deg,#c9820a,#f0a500,#c9820a);font-size:13px;font-weight:700;color:#3a1a00;padding:9px;text-align:center}
+.lp-body{flex:1;display:flex;align-items:center;justify-content:center;padding:30px 16px}
+.lp-inner{text-align:center;max-width:680px;width:100%}
+.lp-title-ur{font-size:28px;color:#f0a500;margin-bottom:4px}
+.lp-title-en{font-size:21px;font-weight:700;color:#fff;margin-bottom:4px}
+.lp-sub{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:28px}
+.owner-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:24px 30px;display:inline-flex;align-items:center;gap:24px;margin-bottom:26px;max-width:560px;width:100%;text-align:left}
+.owner-img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top center;border:4px solid #f0a500;flex-shrink:0}
+.owner-label{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.owner-name{font-size:24px;font-weight:700;color:#fff;margin-bottom:6px}
+.owner-name span{color:#f0a500}
+.owner-badge{display:inline-block;background:rgba(240,165,0,.2);border:1px solid rgba(240,165,0,.4);color:#f0a500;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+.owner-info{font-size:13px;color:rgba(255,255,255,.75);line-height:1.8}
+.lp-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.lp-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px 22px;text-align:center;min-width:110px}
+.lp-stat .sv{font-size:22px;font-weight:700;color:#f0a500}
+.lp-stat .sl{font-size:11px;color:rgba(255,255,255,.6)}
+.enter-btn{background:linear-gradient(135deg,#c9820a,#f0a500);color:#3a1a00;font-weight:700;border:none;padding:14px 42px;border-radius:50px;font-size:16px;transition:all .2s}
+.enter-btn:hover{opacity:.9;transform:translateY(-2px)}
+.lp-foot{text-align:center;padding:12px;color:rgba(255,255,255,.3);font-size:12px;border-top:1px solid rgba(255,255,255,.08)}
+
+/* ===== APP ===== */
+#app{display:none;min-height:100vh}
+.app-hdr{background:linear-gradient(135deg,#1a6b3a,#0f4726);padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+.hdr-left{display:flex;align-items:center;gap:12px}
+.hdr-icon{font-size:26px}
+.hdr-store{font-size:14px;font-weight:700;color:#fff}
+.hdr-addr{font-size:11px;color:rgba(255,255,255,.55)}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.mini-owner{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:30px;padding:5px 12px 5px 5px}
+.mini-img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid #f0a500}
+.mini-name{font-size:12px;font-weight:700;color:#fff}
+.mini-role{font-size:10px;color:rgba(255,255,255,.5)}
+.hbtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;border-radius:20px;padding:6px 14px}
+.hbtn:hover{background:rgba(255,255,255,.25)}
+.gold-strip{height:4px;background:linear-gradient(90deg,#c9820a,#f0a500,#c9820a)}
+
+/* ===== TABS ===== */
+.tabs{display:flex;background:#fff;border-bottom:3px solid #1a6b3a;overflow-x:auto;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.tab{background:none;border:none;border-bottom:3px solid transparent;padding:12px 18px;font-size:13px;font-weight:600;color:#6b7280;margin-bottom:-3px;white-space:nowrap;transition:all .2s}
+.tab:hover{color:#1a6b3a}
+.tab.active{color:#1a6b3a;border-bottom-color:#1a6b3a}
+
+/* ===== CONTENT ===== */
+.content{padding:18px;max-width:1400px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+
+/* ===== CARD ===== */
+.card{background:#fff;border:1px solid #d4c9b0;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:18px;overflow:hidden}
+.card-hdr{background:linear-gradient(135deg,#1a6b3a,#2d9e57);color:#fff;padding:12px 18px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+.card-body{padding:16px}
+
+/* ===== FORM CONTROLS ===== */
+.inp{width:100%;padding:9px 12px;border:2px solid #d4c9b0;border-radius:8px;font-size:13px;outline:none;background:#faf8f4}
+.inp:focus{border-color:#1a6b3a}
+.sel{padding:9px 12px;border:2px solid #d4c9b0;border-radius:8px;font-size:13px;outline:none;background:#faf8f4}
+.sel:focus{border-color:#1a6b3a}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fgrp{display:flex;flex-direction:column;gap:4px}
+.flabel{font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px}
+
+/* ===== BUTTONS ===== */
+.btn{padding:9px 18px;border:none;border-radius:8px;font-size:13px;font-weight:600;transition:opacity .2s}
+.btn:hover{opacity:.88}
+.btn-g{background:linear-gradient(135deg,#1a6b3a,#2d9e57);color:#fff}
+.btn-y{background:linear-gradient(135deg,#c9820a,#f0a500);color:#fff}
+.btn-r{background:#dc2626;color:#fff}
+.btn-b{background:#2563eb;color:#fff}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:6px}
+.btn-full{width:100%;display:block}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
+/* ===== TABLE ===== */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:#e8f5ed;color:#1a6b3a;padding:9px 11px;text-align:left;font-size:12px;font-weight:700;border-bottom:2px solid #d4c9b0}
+.tbl td{padding:9px 11px;border-bottom:1px solid #f0ebe0;vertical-align:middle}
+.tbl tr:hover td{background:#f8fdf9}
+.tbl tr:last-child td{border-bottom:none}
+.tbl-wrap{overflow-x:auto}
+
+/* ===== BADGES ===== */
+.b-in{background:#d1fae5;color:#065f46;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.b-low{background:#fef3c7;color:#92400e;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.b-out{background:#fee2e2;color:#991b1b;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700}
+
+/* ===== BILLING LAYOUT ===== */
+.bill-layout{display:grid;grid-template-columns:1fr 380px;gap:18px}
+.bill-side{position:sticky;top:10px;align-self:start}
+.cart-empty{text-align:center;padding:28px;color:#9ca3af}
+.cart-empty .ci{font-size:36px;margin-bottom:8px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #e5ddd0}
+.cart-item:last-child{border-bottom:none}
+.cart-list{max-height:240px;overflow-y:auto}
+.ci-name{font-weight:600;font-size:13px;margin-bottom:4px}
+.ci-qty{display:flex;align-items:center;gap:6px}
+.qbtn{width:24px;height:24px;border:1px solid #d4c9b0;background:#f5f0e8;border-radius:5px;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ci-price{font-weight:700;color:#1a6b3a;font-size:13px;text-align:right}
+.bill-sum{background:#e8f5ed;border-radius:10px;padding:14px;margin-top:10px}
+.brow{display:flex;justify-content:space-between;font-size:13px;color:#6b7280;margin-bottom:6px}
+.brow.total{font-size:15px;font-weight:700;color:#1a6b3a;border-top:2px solid #1a6b3a;padding-top:8px;margin-bottom:0;margin-top:4px}
+
+/* ===== HISTORY ===== */
+.hist-card{background:#fff;border:1px solid #d4c9b0;border-radius:10px;margin-bottom:10px;overflow:hidden}
+.hist-hdr{background:#e8f5ed;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.hist-body{display:none;padding:14px 16px;border-top:1px solid #d4c9b0}
+.hist-body.open{display:block}
+
+/* ===== RATE ROW ===== */
+.rate-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e5ddd0}
+.rate-row:last-child{border-bottom:none}
+.rate-info{flex:1}
+.rate-name{font-weight:600;font-size:13px}
+.rate-meta{font-size:11px;color:#6b7280}
+.rate-inputs{display:flex;align-items:center;gap:8px}
+.rinp{width:88px;padding:7px 8px;border:2px solid #d4c9b0;border-radius:7px;font-size:13px;text-align:right;outline:none}
+.rinp:focus{border-color:#f0a500}
+
+/* ===== REPORT STATS ===== */
+.rstat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.rstat-box{background:#fff;border:1px solid #d4c9b0;border-radius:11px;padding:16px;text-align:center}
+.rstat-box .icon{font-size:26px;margin-bottom:5px}
+.rstat-box .val{font-size:21px;font-weight:700;color:#1a6b3a}
+.rstat-box .lbl{font-size:11px;color:#6b7280;margin-top:2px}
+.sum-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e5ddd0;font-size:13px}
+.sum-row:last-child{border-bottom:none}
+.sum-row .sl{color:#6b7280}
+.sum-row.bold .sv{color:#1a6b3a;font-weight:700}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-hdr{background:linear-gradient(135deg,#1a6b3a,#2d9e57);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:16px 16px 0 0}
+.modal-hdr h5{font-size:15px;font-weight:700;margin:0}
+.modal-close{background:none;border:none;color:#fff;font-size:22px;line-height:1}
+.modal-body{padding:20px}
+
+/* ===== INVOICE ===== */
+.inv-hdr{text-align:center;border-bottom:2px solid #1a6b3a;padding-bottom:12px;margin-bottom:14px}
+.inv-store{font-size:17px;font-weight:700;color:#1a6b3a}
+.inv-urdu{font-size:13px;color:#c9820a}
+.inv-addr{font-size:11px;color:#666;margin-top:3px}
+.inv-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:12px}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+.inv-tbl th{background:#e8f5ed;color:#1a6b3a;padding:5px 8px;border:1px solid #d4c9b0;text-align:left}
+.inv-tbl td{padding:5px 8px;border:1px solid #e5ddd0}
+.inv-tbl tr:nth-child(even) td{background:#fafdf8}
+.inv-tot{margin-left:auto;width:200px}
+.inv-tot table{width:100%;border-collapse:collapse;font-size:13px}
+.inv-tot td{padding:4px 7px}
+.inv-grand td{font-weight:700;color:#1a6b3a;border-top:2px solid #1a6b3a}
+.inv-foot{text-align:center;margin-top:14px;font-size:11px;color:#888;border-top:1px dashed #ccc;padding-top:10px}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;top:18px;right:18px;z-index:9999;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.2);animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.ok{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.toast.err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+
+/* ===== MISC ===== */
+.empty{text-align:center;padding:32px;color:#9ca3af}
+.dflex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ms-auto{margin-left:auto}
+.text-g{color:#1a6b3a}
+.text-m{color:#6b7280}
+.fw7{font-weight:700}
+.small{font-size:12px}
+hr{border:none;border-top:1px dashed #e5ddd0;margin:8px 0}
+
+@media(max-width:850px){
+  .bill-layout{grid-template-columns:1fr}
+  .bill-side{position:static}
+  .rstat-grid{grid-template-columns:1fr 1fr}
+  .owner-card{flex-direction:column;text-align:center}
+}
+@media(max-width:500px){
+  .rstat-grid{grid-template-columns:1fr 1fr}
+  .tab{padding:10px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== LANDING ========== -->
+<div id="landing">
+  <div class="gold-bar">بسم اللہ الرحمن الرحیم &nbsp;|&nbsp; خوش آمدید &nbsp;|&nbsp; Welcome</div>
+  <div class="lp-body">
+    <div class="lp-inner">
+      <div class="lp-title-ur">دلشاد اقبال کریانہ اینڈ جنرل اسٹور</div>
+      <div class="lp-title-en">Dilshad Iqbal Kiryana &amp; General Store</div>
+      <div class="lp-sub">Khan Pur Road, Ada Qasim Wala &nbsp;·&nbsp; Rozana ki sab ashiya ek jagah</div>
+      <div class="owner-card">
+        <img src="data:image/jpeg;base64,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" class="owner-img"/>
+        <div>
+          <div class="owner-label">Store Owner</div>
+          <div class="owner-name">Muhammad <span>Shahzad</span></div>
+          <div class="owner-badge">&#127978; Kiryana Store Manager</div>
+          <div class="owner-info">
+            &#128205; Khan Pur Road, Ada Qasim Wala<br>
+            &#128222; +92 300 0000000<br>
+            &#128336; 7am – 10pm Daily
+          </div>
+        </div>
+      </div>
+      <div class="lp-stats">
+        <div class="lp-stat"><div class="sv" id="lpP">0</div><div class="sl">Products</div></div>
+        <div class="lp-stat"><div class="sv" id="lpB">0</div><div class="sl">Total Bills</div></div>
+        <div class="lp-stat"><div class="sv" id="lpS">Rs 0</div><div class="sl">Aaj Sales</div></div>
+      </div>
+      <button class="enter-btn" onclick="enterApp()">&#127978; Store Kholein &rarr;</button>
+    </div>
+  </div>
+  <div class="lp-foot">&copy; 2025 Dilshad Iqbal Kiryana &amp; General Store</div>
+</div>
+
+<!-- ========== APP ========== -->
+<div id="app">
+  <header class="app-hdr">
+    <div class="hdr-left">
+      <div class="hdr-icon">&#127978;</div>
+      <div>
+        <div class="hdr-store">Dilshad Iqbal Kiryana &amp; General Store</div>
+        <div class="hdr-addr">Khan Pur Road, Ada Qasim Wala</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="mini-owner">
+        <img src="data:image/jpeg;base64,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" class="mini-img"/>
+        <div>
+          <div class="mini-name">Muhammad Shahzad</div>
+          <div class="mini-role">Owner</div>
+        </div>
+      </div>
+      <button class="hbtn" onclick="goHome()">&#127968; Home</button>
+    </div>
+  </header>
+  <div class="gold-strip"></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" onclick="goTab('billing',this)">&#9997; Billing</button>
+    <button class="tab" onclick="goTab('inventory',this)">&#128230; Inventory</button>
+    <button class="tab" onclick="goTab('rates',this)">&#127991; Rates</button>
+    <button class="tab" onclick="goTab('history',this)">&#128203; Bills</button>
+    <button class="tab" onclick="goTab('report',this)">&#128202; Report</button>
+  </div>
+
+  <div class="content">
+
+    <!-- BILLING -->
+    <div class="panel on" id="panel-billing">
+      <div class="bill-layout">
+        <div>
+          <div class="card">
+            <div class="card-hdr">
+              <span>&#128269; Products</span>
+              <button class="btn btn-y btn-sm" onclick="openAdd()">+ Naya Item</button>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+                <input class="inp" id="ps" style="flex:1;min-width:160px" placeholder="Search products..." oninput="renderProds()"/>
+                <select class="sel" id="pc" onchange="renderProds()"><option value="">All Categories</option></select>
+              </div>
+              <div class="tbl-wrap">
+                <table class="tbl"><thead><tr><th>#</th><th>Product</th><th>Category</th><th>Rate</th><th>Stock</th><th>Qty</th><th>Add</th></tr></thead>
+                <tbody id="ptb"></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bill-side">
+          <div class="card">
+            <div class="card-hdr">&#9993; Current Bill</div>
+            <div class="card-body">
+              <div class="row2" style="margin-bottom:10px">
+                <input class="inp" id="cn" placeholder="Customer Name"/>
+                <input class="inp" id="cp" placeholder="Phone"/>
+              </div>
+              <div id="cartEmpty" class="cart-empty"><div class="ci">&#128722;</div>Koi item nahi</div>
+              <div id="cartList" class="cart-list" style="display:none"></div>
+              <div id="cartCalc" style="display:none">
+                <div class="row2" style="margin-top:10px">
+                  <input class="inp" id="da" type="number" placeholder="Discount Rs" min="0" oninput="recalc()"/>
+                  <input class="inp" id="tx" type="number" placeholder="Tax %" min="0" value="0" oninput="recalc()"/>
+                </div>
+                <div class="bill-sum">
+                  <div class="brow"><span>Subtotal</span><span id="bSub">Rs 0</span></div>
+                  <div class="brow"><span>Discount</span><span id="bDisc">Rs 0</span></div>
+                  <div class="brow"><span>Tax</span><span id="bTax">Rs 0</span></div>
+                  <div class="brow total"><span>TOTAL</span><span id="bTot">Rs 0</span></div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-g" onclick="printBill()">&#128424; Print</button>
+                <button class="btn btn-y" onclick="saveBill()">&#128190; Save</button>
+              </div>
+              <button class="btn btn-r btn-full" style="margin-top:8px" onclick="clearBill()">&#128465; Clear Bill</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="panel" id="panel-inventory">
+      <div class="dflex" style="margin-bottom:14px">
+        <input class="inp" id="invS" style="max-width:240px" placeholder="Search..." oninput="renderInv()"/>
+        <select class="sel" id="invC" onchange="renderInv()"><option value="">All Categories</option></select>
+        <button class="btn btn-g" onclick="openAdd()">+ Add Product</button>
+      </div>
+      <div class="card">
+        <div class="card-hdr">&#128230; All Products (<span id="invCount">0</span>)</div>
+        <div class="tbl-wrap">
+          <table class="tbl"><thead><tr><th>#</th><th>Name</th><th>Category</th><th>Sale Price</th><th>Cost</th><th>Stock</th><th>Unit</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="invTb"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RATES -->
+    <div class="panel" id="panel-rates">
+      <div class="card">
+        <div class="card-hdr">
+          <span>&#127991; Rates Update Karein</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="inp" id="rateS" style="padding:6px 10px;font-size:12px;max-width:160px" placeholder="Search..." oninput="renderRates()"/>
+            <button class="btn btn-g btn-sm" onclick="saveAllRates()">Save All</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 90px 90px 70px;gap:8px;padding:0 4px 8px;font-size:11px;font-weight:700;color:#6b7280">
+            <span>PRODUCT</span><span style="text-align:right">COST Rs</span><span style="text-align:right;color:#c9820a">SALE Rs</span><span></span>
+          </div>
+          <div id="ratesList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="panel" id="panel-history">
+      <div class="dflex" style="margin-bottom:14px;justify-content:space-between">
+        <div class="dflex">
+          <input class="inp" type="date" id="hDate" oninput="renderHist()" style="max-width:175px"/>
+          <input class="inp" id="hSearch" placeholder="Customer search..." oninput="renderHist()" style="max-width:220px"/>
+        </div>
+        <button class="btn btn-r btn-sm" onclick="if(confirm('Sari history delete?')){bills=[];saveB();renderHist();}">Clear All</button>
+      </div>
+      <div id="histList"></div>
+    </div>
+
+    <!-- REPORT -->
+    <div class="panel" id="panel-report">
+      <div class="dflex" style="margin-bottom:16px">
+        <input class="inp" type="date" id="repDate" style="max-width:180px"/>
+        <button class="btn btn-g" onclick="renderReport()">&#128202; Show Report</button>
+        <button class="btn btn-b" onclick="printReport()">&#128424; Print</button>
+      </div>
+      <div id="repArea"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="overlay" id="addOverlay">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h5 id="addTitle">Naya Product Add Karein</h5>
+      <button class="modal-close" onclick="closeAdd()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editId"/>
+      <div class="row2">
+        <div class="fgrp" style="grid-column:span 1">
+          <label class="flabel">Product Name *</label>
+          <input class="inp" id="fName" placeholder="e.g. Doodh 1L"/>
+        </div>
+        <div class="fgrp">
+          <label class="flabel">Category</label>
+          <select class="sel inp" id="fCat"><option>Grocery</option><option>Dairy</option><option>Beverages</option><option>Snacks</option><option>Spices</option><option>Oil &amp; Ghee</option><option>Flour &amp; Rice</option><option>Pulses</option><option>Cleaning</option><option>Personal Care</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fgrp"><label class="flabel">Sale Price (Rs) *</label><input class="inp" id="fPrice" type="number" placeholder="120" min="0"/></div>
+        <div class="fgrp"><label class="flabel">Cost Price (Rs)</label><input class="inp" id="fCost" type="number" placeholder="100" min="0"/></div>
+      </div>
+      <div class="row2">
+        <div class="fgrp"><label class="flabel">Stock Qty *</label><input class="inp" id="fStock" type="number" placeholder="50" min="0"/></div>
+        <div class="fgrp"><label class="flabel">Unit</label><select class="sel inp" id="fUnit"><option>Packet</option><option>Kg</option><option>Liter</option><option>Piece</option><option>Dozen</option><option>Box</option><option>Bag</option></select></div>
+      </div>
+      <div class="row2" style="margin-bottom:16px">
+        <div class="fgrp"><label class="flabel">Min Stock Alert</label><input class="inp" id="fMin" type="number" value="5" min="0"/></div>
+        <div class="fgrp"><label class="flabel">Barcode (Optional)</label><input class="inp" id="fBarcode" placeholder=""/></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-g" style="flex:1" onclick="saveProd()">&#10003; Save Product</button>
+        <button class="btn btn-r" onclick="closeAdd()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div class="overlay" id="invOverlay">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-hdr">
+      <h5>&#128424; Invoice / Bill</h5>
+      <button class="modal-close" onclick="closeInv()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div id="invContent"></div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-g" style="flex:1" onclick="doPrint()">&#128424; Print Karein</button>
+        <button class="btn btn-r" onclick="closeInv()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// DATA  (localStorage — works in VS Code too)
+// ============================================
+var prods = JSON.parse(localStorage.getItem('ks_p') || '[]');
+var bills = JSON.parse(localStorage.getItem('ks_b') || '[]');
+var seq   = parseInt(localStorage.getItem('ks_s')   || '1000');
+var cart  = [];
+
+if (!prods.length) {
+  prods = [
+    {id:1, name:'Doodh (1L)',         cat:'Dairy',        price:180,  cost:150,  stock:30, unit:'Liter',  min:5},
+    {id:2, name:'Atta (10kg)',         cat:'Flour & Rice', price:950,  cost:820,  stock:20, unit:'Bag',    min:5},
+    {id:3, name:'Chawal Basmati 1kg',  cat:'Flour & Rice', price:280,  cost:240,  stock:40, unit:'Kg',     min:10},
+    {id:4, name:'Daal Chana (1kg)',    cat:'Pulses',       price:260,  cost:220,  stock:25, unit:'Kg',     min:5},
+    {id:5, name:'Cooking Oil (1L)',    cat:'Oil & Ghee',   price:490,  cost:450,  stock:15, unit:'Liter',  min:5},
+    {id:6, name:'Namak (800g)',        cat:'Spices',       price:60,   cost:50,   stock:50, unit:'Packet', min:10},
+    {id:7, name:'Cheeni (1kg)',        cat:'Grocery',      price:165,  cost:145,  stock:35, unit:'Kg',     min:10},
+    {id:8, name:'Chai Patti (200g)',   cat:'Beverages',    price:280,  cost:240,  stock:20, unit:'Packet', min:5},
+    {id:9, name:'Biscuit (Pack)',      cat:'Snacks',       price:80,   cost:65,   stock:60, unit:'Packet', min:15},
+    {id:10,name:'Sabun (Bar)',         cat:'Personal Care',price:95,   cost:78,   stock:30, unit:'Piece',  min:8},
+    {id:11,name:'Ghee (1kg)',          cat:'Oil & Ghee',   price:1150, cost:1050, stock:12, unit:'Kg',     min:3},
+    {id:12,name:'Laal Mirch (100g)',   cat:'Spices',       price:70,   cost:55,   stock:0,  unit:'Packet', min:5}
+  ];
+  saveP();
+}
+
+function saveP(){localStorage.setItem('ks_p',JSON.stringify(prods));}
+function saveB(){localStorage.setItem('ks_b',JSON.stringify(bills));}
+function saveS(){localStorage.setItem('ks_s',String(seq));}
+
+function today(){
+  var d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function badge(p){
+  if(p.stock<=0) return '<span class="b-out">Out of Stock</span>';
+  if(p.stock<=p.min) return '<span class="b-low">Low: '+p.stock+'</span>';
+  return '<span class="b-in">'+p.stock+'</span>';
+}
+
+function toast(msg,type){
+  var el=document.createElement('div');
+  el.className='toast '+(type==='err'?'err':'ok');
+  el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(function(){el.remove();},3000);
+}
+
+// ============================================
+// LANDING
+// ============================================
+function landStats(){
+  document.getElementById('lpP').textContent=prods.length;
+  document.getElementById('lpB').textContent=bills.length;
+  var ts=bills.filter(function(b){return b.dk===today();}).reduce(function(s,b){return s+b.tot;},0);
+  document.getElementById('lpS').textContent='Rs '+ts.toFixed(0);
+}
+
+function enterApp(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app').style.display='block';
+  fillCats(); renderProds();
+}
+
+function goHome(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('landing').style.display='flex';
+  landStats();
+}
+
+// ============================================
+// TABS
+// ============================================
+function goTab(id,btn){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('panel-'+id).classList.add('on');
+  btn.classList.add('active');
+  if(id==='inventory'){fillCats();renderInv();}
+  if(id==='rates')renderRates();
+  if(id==='history')renderHist();
+  if(id==='report'){document.getElementById('repDate').value=today();renderReport();}
+}
+
+// ============================================
+// CATEGORIES
+// ============================================
+function fillCats(){
+  var cats=[...new Set(prods.map(function(p){return p.cat;}))].sort();
+  var opts='<option value="">All Categories</option>'+cats.map(function(c){return '<option>'+c+'</option>';}).join('');
+  ['pc','invC'].forEach(function(id){
+    var e=document.getElementById(id); if(!e)return;
+    var v=e.value; e.innerHTML=opts; e.value=v;
+  });
+}
+
+// ============================================
+// PRODUCTS TABLE
+// ============================================
+function renderProds(){
+  var q=(document.getElementById('ps').value||'').toLowerCase();
+  var cat=document.getElementById('pc').value;
+  var list=prods.filter(function(p){
+    return(!q||p.name.toLowerCase().includes(q)||(p.barcode||'').includes(q))&&(!cat||p.cat===cat);
+  });
+  var tb=document.getElementById('ptb');
+  if(!list.length){
+    tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:18px;color:#9ca3af">Koi product nahi &nbsp;<button class="btn btn-y btn-sm" onclick="openAdd()">+ Add Karein</button></td></tr>';
+    return;
+  }
+  tb.innerHTML=list.map(function(p,i){
+    return '<tr>'
+      +'<td class="text-m small">'+(i+1)+'</td>'
+      +'<td><strong>'+p.name+'</strong>'+(p.barcode?'<br><small class="text-m">'+p.barcode+'</small>':'')+'</td>'
+      +'<td><small class="text-m">'+p.cat+'</small></td>'
+      +'<td><strong class="text-g">Rs '+p.price.toLocaleString()+'</strong></td>'
+      +'<td>'+badge(p)+'</td>'
+      +'<td><input type="number" id="qi'+p.id+'" value="1" min="0.25" step="0.25" max="'+(p.stock||999)+'" style="width:68px;padding:5px;border:2px solid #d4c9b0;border-radius:6px;font-size:13px;text-align:center;outline:none"/></td>'
+      +'<td>'+(p.stock>0?'<button class="btn btn-g btn-sm" onclick="addToCart('+p.id+')">+ Add</button>':'<span style="color:#dc2626;font-size:12px">N/A</span>')+'</td>'
+      +'</tr>';
+  }).join('');
+}
+
+// ============================================
+// CART
+// ============================================
+function addToCart(pid){
+  var p=prods.find(function(x){return x.id===pid;});
+  if(!p||p.stock<=0){toast('Stock nahi!','err');return;}
+  var qi=document.getElementById('qi'+pid);
+  var qty=parseFloat(qi?qi.value:1)||0.25;
+  qty=Math.round(qty*4)/4;
+  if(qty<0.25)qty=0.25;
+  if(qty>p.stock){toast('Sirf '+p.stock+' '+p.unit+' available!','err');return;}
+  var ex=cart.find(function(x){return x.id===pid;});
+  if(ex)ex.qty=Math.round(Math.min(ex.qty+qty,p.stock)*4)/4;
+  else cart.push({id:p.id,name:p.name,price:p.price,qty:qty,unit:p.unit});
+  if(qi)qi.value=1;
+  renderCart();
+}
+
+function chQty(pid,d){
+  var it=cart.find(function(x){return x.id===pid;});
+  var p=prods.find(function(x){return x.id===pid;});
+  if(!it)return;
+  it.qty=Math.round(Math.max(0.25,Math.min(it.qty+d,p?p.stock:999))*4)/4;
+  renderCart();
+}
+
+function rmItem(pid){cart=cart.filter(function(x){return x.id!==pid;});renderCart();}
+
+function clearBill(){
+  if(!cart.length)return;
+  if(!confirm('Bill clear karein?'))return;
+  cart=[];
+  ['cn','cp','da'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('tx').value='0';
+  renderCart();
+}
+
+function renderCart(){
+  var ce=document.getElementById('cartEmpty');
+  var cl=document.getElementById('cartList');
+  var cc=document.getElementById('cartCalc');
+  if(!cart.length){ce.style.display='block';cl.style.display='none';cc.style.display='none';return;}
+  ce.style.display='none'; cl.style.display='block'; cc.style.display='block';
+  cl.innerHTML=cart.map(function(it){
+    return '<div class="cart-item">'
+      +'<div style="flex:1">'
+      +'<div class="ci-name">'+it.name+'</div>'
+      +'<div class="ci-qty">'
+      +'<button class="qbtn" onclick="chQty('+it.id+',-1)">-</button>'
+      +'<span style="font-size:12px;color:#6b7280;min-width:50px;text-align:center">'+it.qty+' '+it.unit+'</span>'
+      +'<button class="qbtn" onclick="chQty('+it.id+',1)">+</button>'
+      +'</div></div>'
+      +'<div style="text-align:right">'
+      +'<div class="ci-price">Rs '+(it.price*it.qty).toLocaleString()+'</div>'
+      +'<button class="btn btn-r btn-sm" style="margin-top:4px;padding:2px 8px" onclick="rmItem('+it.id+')">&#10005;</button>'
+      +'</div></div>';
+  }).join('');
+  recalc();
+}
+
+function recalc(){
+  var sub=cart.reduce(function(s,i){return s+i.price*i.qty;},0);
+  var disc=parseFloat(document.getElementById('da').value)||0;
+  var tp=parseFloat(document.getElementById('tx').value)||0;
+  var tax=(sub-disc)*tp/100;
+  var tot=Math.max(0,sub-disc+tax);
+  document.getElementById('bSub').textContent='Rs '+sub.toLocaleString();
+  document.getElementById('bDisc').textContent='Rs '+disc.toLocaleString();
+  document.getElementById('bTax').textContent='Rs '+tax.toFixed(0);
+  document.getElementById('bTot').textContent='Rs '+tot.toFixed(0);
+  return{sub:sub,disc:disc,tax:tax,tot:tot};
+}
+
+function makeBill(){
+  var r=recalc(); seq++; saveS();
+  return{
+    id:seq, dt:new Date().toLocaleString('en-PK'), dk:today(),
+    cust:document.getElementById('cn').value.trim()||'Walk-in',
+    ph:document.getElementById('cp').value.trim(),
+    items:cart.map(function(x){return{id:x.id,name:x.name,price:x.price,qty:x.qty,unit:x.unit};}),
+    sub:r.sub, disc:r.disc, tax:r.tax, tot:r.tot
+  };
+}
+
+function commitBill(b){
+  bills.unshift(b);
+  b.items.forEach(function(ci){
+    var p=prods.find(function(x){return x.id===ci.id;});
+    if(p)p.stock=Math.max(0,p.stock-ci.qty);
+  });
+  saveP(); saveB();
+  cart=[];
+  ['cn','cp','da'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('tx').value='0';
+  renderCart(); renderProds();
+}
+
+function saveBill(){
+  if(!cart.length){toast('Bill mein koi item nahi!','err');return;}
+  var b=makeBill(); commitBill(b);
+  toast('Bill #'+b.id+' save! Total: Rs '+b.tot.toFixed(0));
+}
+
+function printBill(){
+  if(!cart.length){toast('Bill mein koi item nahi!','err');return;}
+  var b=makeBill(); commitBill(b); showInv(b);
+}
+
+// ============================================
+// INVOICE
+// ============================================
+var _ph='';
+
+function buildInv(b){
+  var rows=b.items.map(function(it,i){
+    return '<tr><td>'+(i+1)+'</td><td>'+it.name+'</td><td>'+it.qty+' '+it.unit+'</td>'
+      +'<td>Rs '+it.price.toLocaleString()+'</td><td><strong>Rs '+(it.price*it.qty).toLocaleString()+'</strong></td></tr>';
+  }).join('');
+  var tots='<tr><td>Subtotal:</td><td style="text-align:right">Rs '+b.sub.toLocaleString()+'</td></tr>';
+  if(b.disc>0)tots+='<tr><td>Discount:</td><td style="text-align:right;color:red">- Rs '+b.disc.toLocaleString()+'</td></tr>';
+  if(b.tax>0) tots+='<tr><td>Tax:</td><td style="text-align:right">Rs '+b.tax.toFixed(0)+'</td></tr>';
+  tots+='<tr class="inv-grand"><td><strong>TOTAL:</strong></td><td style="text-align:right"><strong>Rs '+b.tot.toFixed(0)+'</strong></td></tr>';
+  return '<div class="inv-hdr">'
+    +'<div class="inv-store">Dilshad Iqbal Kiryana &amp; General Store</div>'
+    +'<div class="inv-urdu">&#x62F;&#x644;&#x634;&#x627;&#x62F; &#x627;&#x642;&#x628;&#x627;&#x644; &#x6A9;&#x631;&#x6CC;&#x627;&#x646;&#x729;</div>'
+    +'<div class="inv-addr">Khan Pur Road, Ada Qasim Wala | +92 300 0000000</div>'
+    +'</div>'
+    +'<div class="inv-meta">'
+    +'<div><strong>Bill #:</strong> INV-'+b.id+'<br><strong>Date:</strong> '+b.dt+'</div>'
+    +'<div style="text-align:right"><strong>Customer:</strong> '+b.cust+(b.ph?'<br><strong>Ph:</strong> '+b.ph:'')+'</div>'
+    +'</div>'
+    +'<table class="inv-tbl"><thead><tr><th>#</th><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<div class="inv-tot"><table>'+tots+'</table></div>'
+    +'<div class="inv-foot">Shukriya! Dobara tashreef lain &#x1F64F;<br><strong>Dilshad Iqbal Kiryana &amp; General Store</strong></div>';
+}
+
+function showInv(b){
+  _ph=buildInv(b);
+  document.getElementById('invContent').innerHTML=_ph;
+  document.getElementById('invOverlay').classList.add('show');
+}
+
+function closeInv(){document.getElementById('invOverlay').classList.remove('show');}
+
+function doPrint(){
+  var css='body{font-family:Arial,sans-serif;padding:20px;max-width:560px;margin:0 auto}'
+    +'.inv-hdr{text-align:center;border-bottom:2px solid #1a6b3a;padding-bottom:10px;margin-bottom:12px}'
+    +'.inv-store{font-size:16px;font-weight:bold;color:#1a6b3a}'
+    +'.inv-urdu{font-size:13px;color:#c9820a}.inv-addr{font-size:11px;color:#666}'
+    +'.inv-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}'
+    +'.inv-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}'
+    +'.inv-tbl th{background:#e8f5ed;color:#1a6b3a;padding:5px 8px;border:1px solid #d4c9b0;text-align:left}'
+    +'.inv-tbl td{padding:5px 8px;border:1px solid #e5ddd0}'
+    +'.inv-tot{margin-left:auto;width:190px}.inv-tot table{width:100%;border-collapse:collapse;font-size:13px}'
+    +'.inv-tot td{padding:3px 6px}.inv-grand td{font-weight:bold;color:#1a6b3a;border-top:2px solid #1a6b3a}'
+    +'.inv-foot{text-align:center;font-size:11px;color:#888;border-top:1px dashed #ccc;padding-top:8px;margin-top:12px}';
+  var w=window.open('','_blank');
+  if(w){w.document.open();w.document.write('<!DOCTYPE html><html><head><title>Invoice</title><style>'+css+'</style></head><body>'+_ph+'</body></html>');w.document.close();w.onload=function(){w.print();};}
+}
+
+// ============================================
+// INVENTORY
+// ============================================
+function renderInv(){
+  var q=(document.getElementById('invS')?document.getElementById('invS').value:'').toLowerCase();
+  var cat=document.getElementById('invC')?document.getElementById('invC').value:'';
+  var list=prods.filter(function(p){return(!q||p.name.toLowerCase().includes(q))&&(!cat||p.cat===cat);});
+  document.getElementById('invCount').textContent=list.length;
+  document.getElementById('invTb').innerHTML=list.map(function(p,i){
+    return '<tr><td>'+(i+1)+'</td><td><strong>'+p.name+'</strong></td><td>'+p.cat+'</td>'
+      +'<td><strong class="text-g">Rs '+p.price.toLocaleString()+'</strong></td>'
+      +'<td class="text-m">Rs '+(p.cost||0).toLocaleString()+'</td>'
+      +'<td><strong>'+p.stock+'</strong></td><td>'+p.unit+'</td>'
+      +'<td>'+badge(p)+'</td>'
+      +'<td><div style="display:flex;gap:5px">'
+      +'<button class="btn btn-y btn-sm" onclick="openEdit('+p.id+')">&#9998; Edit</button>'
+      +'<button class="btn btn-r btn-sm" onclick="delProd('+p.id+')">&#128465; Del</button>'
+      +'</div></td></tr>';
+  }).join('')||'<tr><td colspan="9" style="text-align:center;padding:18px;color:#9ca3af">Koi product nahi</td></tr>';
+}
+
+// ============================================
+// ADD / EDIT MODAL
+// ============================================
+function openAdd(){
+  document.getElementById('editId').value='';
+  document.getElementById('addTitle').textContent='Naya Product Add Karein';
+  ['fName','fPrice','fCost','fStock','fBarcode'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('fMin').value='5';
+  document.getElementById('fCat').value='Grocery';
+  document.getElementById('fUnit').value='Packet';
+  document.getElementById('addOverlay').classList.add('show');
+  setTimeout(function(){document.getElementById('fName').focus();},100);
+}
+
+function openEdit(id){
+  var p=prods.find(function(x){return x.id===id;}); if(!p)return;
+  document.getElementById('editId').value=id;
+  document.getElementById('addTitle').textContent='Product Edit Karein';
+  document.getElementById('fName').value=p.name;
+  document.getElementById('fCat').value=p.cat;
+  document.getElementById('fPrice').value=p.price;
+  document.getElementById('fCost').value=p.cost||'';
+  document.getElementById('fStock').value=p.stock;
+  document.getElementById('fUnit').value=p.unit;
+  document.getElementById('fMin').value=p.min;
+  document.getElementById('fBarcode').value=p.barcode||'';
+  document.getElementById('addOverlay').classList.add('show');
+}
+
+function closeAdd(){document.getElementById('addOverlay').classList.remove('show');}
+
+function saveProd(){
+  var name=document.getElementById('fName').value.trim();
+  var price=parseFloat(document.getElementById('fPrice').value);
+  var stock=parseFloat(document.getElementById('fStock').value);
+  if(!name){toast('Product ka naam likhein!','err');return;}
+  if(isNaN(price)||price<0){toast('Sale price likhein!','err');return;}
+  if(isNaN(stock)||stock<0){toast('Stock likhein!','err');return;}
+  var eid=document.getElementById('editId').value;
+  var data={name:name,cat:document.getElementById('fCat').value,price:price,cost:parseFloat(document.getElementById('fCost').value)||0,stock:stock,unit:document.getElementById('fUnit').value,min:parseInt(document.getElementById('fMin').value)||5,barcode:document.getElementById('fBarcode').value.trim()};
+  if(eid){var ex=prods.find(function(x){return x.id==eid;});if(ex)Object.assign(ex,data);}
+  else{data.id=Date.now();prods.push(data);}
+  saveP(); closeAdd(); fillCats(); renderProds(); renderInv();
+  toast('Product save ho gaya!');
+}
+
+function delProd(id){
+  if(!confirm('Delete karein?'))return;
+  prods=prods.filter(function(x){return x.id!==id;});
+  saveP(); renderInv(); renderProds();
+  toast('Product delete ho gaya!');
+}
+
+// ============================================
+// RATES
+// ============================================
+function renderRates(){
+  var q=(document.getElementById('rateS')?document.getElementById('rateS').value:'').toLowerCase();
+  var list=prods.filter(function(p){return!q||p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q);});
+  document.getElementById('ratesList').innerHTML=list.map(function(p){
+    return '<div class="rate-row">'
+      +'<div class="rate-info"><div class="rate-name">'+p.name+'</div><div class="rate-meta">'+p.cat+' &bull; Stock: '+p.stock+' '+p.unit+'</div></div>'
+      +'<div class="rate-inputs">'
+      +'<input type="number" class="rinp" id="rc'+p.id+'" value="'+(p.cost||0)+'" min="0"/>'
+      +'<input type="number" class="rinp" id="rp'+p.id+'" value="'+p.price+'" min="0" style="border-color:#f0a500"/>'
+      +'<button class="btn btn-y btn-sm" onclick="saveOneRate('+p.id+')">Save</button>'
+      +'</div></div>';
+  }).join('')||'<div class="empty">Koi product nahi</div>';
+}
+
+function saveOneRate(id){
+  var p=prods.find(function(x){return x.id===id;}); if(!p)return;
+  var rp=document.getElementById('rp'+id);
+  var rc=document.getElementById('rc'+id);
+  var np=rp?parseFloat(rp.value):NaN;
+  if(isNaN(np)||np<0){toast('Price sahi likhein!','err');return;}
+  p.price=np; p.cost=rc?parseFloat(rc.value)||0:0;
+  saveP(); renderProds();
+  var btn=document.querySelector('button[onclick="saveOneRate('+id+')"]');
+  if(btn){var o=btn.textContent;btn.textContent='Saved!';setTimeout(function(){btn.textContent=o;},1200);}
+}
+
+function saveAllRates(){
+  prods.forEach(function(p){
+    var rp=document.getElementById('rp'+p.id);
+    var rc=document.getElementById('rc'+p.id);
+    if(rp){var v=parseFloat(rp.value);if(!isNaN(v)&&v>=0)p.price=v;}
+    if(rc){var v=parseFloat(rc.value);if(!isNaN(v)&&v>=0)p.cost=v;}
+  });
+  saveP(); renderProds(); toast('Sab rates update ho gaye!');
+}
+
+// ============================================
+// HISTORY
+// ============================================
+function renderHist(){
+  var df=document.getElementById('hDate')?document.getElementById('hDate').value:'';
+  var hs=document.getElementById('hSearch')?document.getElementById('hSearch').value.toLowerCase():'';
+  var list=bills;
+  if(df)list=list.filter(function(b){return b.dk===df;});
+  if(hs)list=list.filter(function(b){return b.cust.toLowerCase().includes(hs)||(b.ph||'').includes(hs);});
+  var el=document.getElementById('histList');
+  if(!list.length){el.innerHTML='<div class="empty"><div style="font-size:36px">&#128229;</div>Koi bill nahi mila</div>';return;}
+  el.innerHTML=list.map(function(b){
+    var irows=b.items.map(function(it,j){
+      return '<tr><td>'+(j+1)+'</td><td>'+it.name+'</td><td>'+it.qty+' '+it.unit+'</td>'
+        +'<td>Rs '+it.price.toLocaleString()+'</td><td><strong>Rs '+(it.price*it.qty).toLocaleString()+'</strong></td></tr>';
+    }).join('');
+    return '<div class="hist-card">'
+      +'<div class="hist-hdr" onclick="toggleH('+b.id+')">'
+      +'<div><div style="font-weight:700;color:#1a6b3a">Bill #'+b.id+'</div>'
+      +'<div style="font-size:12px;color:#6b7280">'+b.cust+' &nbsp;|&nbsp; '+b.dt+'</div></div>'
+      +'<div style="display:flex;align-items:center;gap:8px">'
+      +'<strong>Rs '+b.tot.toFixed(0)+'</strong>'
+      +'<button class="btn btn-g btn-sm" onclick="event.stopPropagation();reprintB('+b.id+')">&#128424;</button>'
+      +'<button class="btn btn-r btn-sm" onclick="event.stopPropagation();delBill('+b.id+')">&#128465;</button>'
+      +'</div></div>'
+      +'<div class="hist-body" id="hb'+b.id+'">'
+      +'<table class="tbl"><thead><tr><th>#</th><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+irows+'</tbody></table>'
+      +'<div style="text-align:right;padding:8px 0;font-size:12px;color:#6b7280">'
+      +'Sub: Rs '+b.sub.toLocaleString()
+      +(b.disc>0?' | Disc: Rs '+b.disc.toLocaleString():'')
+      +(b.tax>0?' | Tax: Rs '+b.tax.toFixed(0):'')
+      +' <strong style="color:#1a1a1a">Total: Rs '+b.tot.toFixed(0)+'</strong></div>'
+      +'</div></div>';
+  }).join('');
+}
+
+function toggleH(id){var e=document.getElementById('hb'+id);if(e)e.classList.toggle('open');}
+function delBill(id){
+  if(!confirm('Delete?'))return;
+  bills=bills.filter(function(b){return b.id!==id;});
+  saveB(); renderHist(); toast('Bill delete ho gaya!');
+}
+function reprintB(id){var b=bills.find(function(x){return x.id===id;});if(b)showInv(b);}
+
+// ============================================
+// REPORT
+// ============================================
+function renderReport(){
+  var dt=document.getElementById('repDate').value||today();
+  var db=bills.filter(function(b){return b.dk===dt;});
+  var ts=db.reduce(function(s,b){return s+b.tot;},0);
+  var tdi=db.reduce(function(s,b){return s+b.disc;},0);
+  var ttx=db.reduce(function(s,b){return s+b.tax;},0);
+  var tsb=db.reduce(function(s,b){return s+b.sub;},0);
+  var tc=db.reduce(function(s,b){return s+b.items.reduce(function(ss,it){var p=prods.find(function(x){return x.id===it.id;});return ss+(p?p.cost||0:0)*it.qty;},0);},0);
+  var prof=ts-tc;
+  var im={};
+  db.forEach(function(b){b.items.forEach(function(it){if(!im[it.name])im[it.name]={name:it.name,qty:0,rev:0};im[it.name].qty+=it.qty;im[it.name].rev+=it.price*it.qty;});});
+  var top=Object.values(im).sort(function(a,b){return b.rev-a.rev;}).slice(0,8);
+  var topRows=top.length
+    ?'<table class="tbl"><thead><tr><th>#</th><th>Product</th><th>Qty</th><th>Revenue</th></tr></thead><tbody>'
+      +top.map(function(it,i){return '<tr><td>'+(i+1)+'</td><td>'+it.name+'</td><td>'+it.qty+'</td><td><strong>Rs '+it.rev.toLocaleString()+'</strong></td></tr>';}).join('')
+      +'</tbody></table>'
+    :'<div class="empty">Is din koi sale nahi</div>';
+  var billRows=db.map(function(b){
+    return '<tr><td>#'+b.id+'</td><td>'+b.cust+'</td><td>'+b.items.length+'</td>'
+      +'<td>Rs '+b.sub.toLocaleString()+'</td>'
+      +'<td style="color:#dc2626">'+(b.disc>0?'Rs '+b.disc.toLocaleString():'-')+'</td>'
+      +'<td><strong>Rs '+b.tot.toFixed(0)+'</strong></td></tr>';
+  }).join('');
+  document.getElementById('repArea').innerHTML='<div id="rpa">'
+    +'<div class="rstat-grid">'
+    +'<div class="rstat-box"><div class="icon">&#128176;</div><div class="val">Rs '+ts.toLocaleString('en',{maximumFractionDigits:0})+'</div><div class="lbl">Total Sales</div></div>'
+    +'<div class="rstat-box"><div class="icon">&#128203;</div><div class="val">'+db.length+'</div><div class="lbl">Total Bills</div></div>'
+    +'<div class="rstat-box"><div class="icon">&#128200;</div><div class="val" style="color:'+(prof>=0?'#1a6b3a':'#dc2626')+'">Rs '+prof.toLocaleString('en',{maximumFractionDigits:0})+'</div><div class="lbl">Est. Profit</div></div>'
+    +'<div class="rstat-box"><div class="icon">&#127873;</div><div class="val">Rs '+tdi.toLocaleString('en',{maximumFractionDigits:0})+'</div><div class="lbl">Discount</div></div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">'
+    +'<div class="card"><div class="card-hdr">Sales Summary</div><div class="card-body">'
+    +'<div class="sum-row"><span class="sl">Date</span><span>'+dt+'</span></div>'
+    +'<div class="sum-row"><span class="sl">Gross Sales</span><span>Rs '+tsb.toLocaleString('en',{maximumFractionDigits:0})+'</span></div>'
+    +'<div class="sum-row"><span class="sl">Discount</span><span style="color:#dc2626">- Rs '+tdi.toLocaleString('en',{maximumFractionDigits:0})+'</span></div>'
+    +'<div class="sum-row"><span class="sl">Tax</span><span>Rs '+ttx.toFixed(0)+'</span></div>'
+    +'<div class="sum-row bold"><span class="sl">Net Sales</span><span class="sv">Rs '+ts.toLocaleString('en',{maximumFractionDigits:0})+'</span></div>'
+    +'<div class="sum-row bold"><span class="sl">Est. Profit</span><span class="sv" style="color:'+(prof>=0?'#1a6b3a':'#dc2626')+'">Rs '+prof.toLocaleString('en',{maximumFractionDigits:0})+'</span></div>'
+    +(db.length?'<div class="sum-row"><span class="sl">Avg Bill</span><span>Rs '+(ts/db.length).toFixed(0)+'</span></div>':'')
+    +'</div></div>'
+    +'<div class="card"><div class="card-hdr">Top Selling Items</div><div class="card-body">'+topRows+'</div></div>'
+    +'</div>'
+    +(db.length?'<div class="card"><div class="card-hdr">Bill-wise Detail</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bill#</th><th>Customer</th><th>Items</th><th>Subtotal</th><th>Disc</th><th>Total</th></tr></thead><tbody>'+billRows+'</tbody></table></div></div>':'')
+    +'</div>';
+}
+
+function printReport(){
+  var el=document.getElementById('rpa');
+  if(!el){toast('Pehle report generate karein!','err');return;}
+  var dt=document.getElementById('repDate').value||today();
+  var css='.card{border:1px solid #d4c9b0;border-radius:8px;overflow:hidden;margin-bottom:12px}'
+    +'.card-hdr{background:#e8f5ed;color:#1a6b3a;padding:8px 12px;font-weight:700;font-size:13px}'
+    +'.card-body{padding:12px}'
+    +'.rstat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}'
+    +'.rstat-box{border:1px solid #d4c9b0;border-radius:8px;padding:12px;text-align:center}'
+    +'.val{font-size:18px;font-weight:700;color:#1a6b3a}.lbl{font-size:10px;color:#6b7280}'
+    +'table{width:100%;border-collapse:collapse;font-size:12px}'
+    +'th{background:#e8f5ed;color:#1a6b3a;padding:4px 7px;border:1px solid #d4c9b0;text-align:left}'
+    +'td{padding:4px 7px;border:1px solid #e5ddd0}'
+    +'.sum-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #e5ddd0;font-size:12px}'
+    +'div[style*="grid-template-columns:1fr 1fr"]{display:grid;grid-template-columns:1fr 1fr;gap:12px}';
+  var w=window.open('','_blank');
+  if(w){w.document.open();w.document.write('<!DOCTYPE html><html><head><title>Report</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#000}'+css+'</style></head><body><div style="text-align:center;margin-bottom:14px"><h5 style="color:#1a6b3a;margin:0">Dilshad Iqbal Kiryana &amp; General Store</h5><small style="color:#666">Khan Pur Road, Ada Qasim Wala | Daily Report: '+dt+'</small></div>'+el.innerHTML+'</body></html>');w.document.close();w.onload=function(){w.print();};}
+}
+
+// ============================================
+// INIT
+// ============================================
+landStats();
+</script>
+</body>
+</html>
